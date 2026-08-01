@@ -35,7 +35,8 @@
 
 ## 安装
 
-从 Release 下载 `ProxyToggle.dmg`，双击打开后把 App 拖入「应用程序」。
+从 [Release 下载 ProxyToggle.dmg](https://github.com/wrq2007/ProxyToggle/releases/latest/download/ProxyToggle.dmg)，
+双击打开后把 App 拖入「应用程序」。
 
 > 本地构建、未签名（ad-hoc），首次打开若被系统拦截：右键 App → 「打开」一次即可。
 
