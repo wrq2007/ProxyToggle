@@ -17,6 +17,12 @@
 
 ![操作面板](Screenshots/panel.png)
 
+## Windows 版
+
+同一思路的 Windows 托盘版（C# / WinForms）：读写当前用户系统代理，**无需管理员权限**
+（不会像 macOS 版那样弹密码框）。源码在 [`windows/`](windows/)，
+下载：[ProxyToggle-Windows.zip](https://github.com/wrq2007/ProxyToggle/releases/latest/download/ProxyToggle-Windows.zip)。
+
 ## 功能
 
 - 常驻菜单栏，图标随状态变化：`wifi` = 已开启，`wifi.slash` = 已关闭
@@ -74,6 +80,7 @@ ProxyToggle/
 │   └── AppIcon.icns         # 应用图标
 ├── Screenshots/             # 截图
 ├── scripts/make_icon.swift  # 图标生成脚本（SF Symbols 程序化绘制）
+├── windows/                 # Windows 版（C# WinForms 托盘程序）
 └── toggle_proxy.command     # 最初的 shell 脚本原型
 ```
 

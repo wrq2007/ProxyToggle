@@ -3,3 +3,6 @@ build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
+windows/bin/
+windows/obj/
+windows/publish/
