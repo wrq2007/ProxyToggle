@@ -17,6 +17,7 @@ public sealed class TrayApp : ApplicationContext
     private readonly ToolStripMenuItem _toggleItem;
     private SettingsForm? _settingsForm;
     private bool _proxyOn;
+    private bool _exiting;
     private Icon? _currentIcon;
 
     public TrayApp()
@@ -58,17 +59,28 @@ public sealed class TrayApp : ApplicationContext
 
     private void RefreshStatus()
     {
+        // 退出过程中各回调（Timer.Tick / 菜单 Opening / 设置窗口 FormClosed）
+        // 仍可能触发，此时托盘图标已销毁，直接跳过避免访问已释放对象。
+        if (_exiting)
+        {
+            return;
+        }
+
         var status = ProxyManager.GetStatus();
         _proxyOn = status.Enabled;
         _statusItem.Text = status.Enabled
             ? $"状态：已开启（{status.Server}）"
             : "状态：已关闭";
         _toggleItem.Text = status.Enabled ? "关闭代理" : "开启代理";
-        _notifyIcon.Text = status.Enabled
+        // NotifyIcon.Text 有 63 字符上限，超长会抛 ArgumentException，需截断
+        _notifyIcon.Text = Truncate(status.Enabled
             ? $"代理开关：已开启 → {status.Server}"
-            : "代理开关：已关闭";
+            : "代理开关：已关闭", 63);
         UpdateIcon();
     }
+
+    private static string Truncate(string value, int maxLength)
+        => value.Length <= maxLength ? value : value.Substring(0, maxLength);
 
     private void ToggleProxy()
     {
@@ -106,10 +118,26 @@ public sealed class TrayApp : ApplicationContext
 
     private void ExitApp()
     {
+        _exiting = true;
         _statusTimer.Stop();
+
+        // 先关闭设置窗口：其 FormClosed 回调会刷新状态，而此时托盘图标仍有效，
+        // 配合 _exiting 标志不会再访问托盘，避免 Application.Exit() 阶段触发 NRE。
+        if (_settingsForm is { IsDisposed: false })
+        {
+            _settingsForm.Close();
+        }
+
+        // 再移除并释放托盘图标
         _notifyIcon.Visible = false;
+        _notifyIcon.Icon = null;
         _notifyIcon.Dispose();
-        DestroyIcon(_currentIcon?.Handle ?? IntPtr.Zero);
+        if (_currentIcon != null)
+        {
+            DestroyIcon(_currentIcon.Handle);
+            _currentIcon = null;
+        }
+
         Application.Exit();
     }
 
