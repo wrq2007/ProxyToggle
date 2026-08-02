@@ -21,7 +21,9 @@ public sealed class SettingsForm : Form
         MinimizeBox = false;
         ShowInTaskbar = true;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(380, 250);
+        ClientSize = new Size(420, 300);
+        MinimumSize = new Size(420, 300);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Font = new Font("Microsoft YaHei UI", 9F);
 
         _ipBox.Text = config.Ip;
@@ -31,7 +33,8 @@ public sealed class SettingsForm : Form
         {
             Text = "手机端 Every Proxy 请开启 HTTP/HTTPS 代理服务，端口以手机显示为准。",
             AutoSize = false,
-            Size = new Size(350, 40),
+            Dock = DockStyle.Fill,
+            Margin = new Padding(0, 6, 0, 6),
             ForeColor = Color.Gray
         };
 
@@ -52,6 +55,14 @@ public sealed class SettingsForm : Form
             ColumnStyles = {
                 new ColumnStyle(SizeType.Absolute, 90),
                 new ColumnStyle(SizeType.Percent, 100)
+            },
+            RowStyles = {
+                new RowStyle(SizeType.AutoSize),
+                new RowStyle(SizeType.AutoSize),
+                new RowStyle(SizeType.AutoSize),
+                new RowStyle(SizeType.Absolute, 46),
+                new RowStyle(SizeType.Percent, 100),
+                new RowStyle(SizeType.AutoSize)
             }
         };
         layout.Controls.Add(ipLabel, 0, 0);

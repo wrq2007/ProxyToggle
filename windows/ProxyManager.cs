@@ -48,10 +48,12 @@ public static class ProxyManager
         public IntPtr pOptions;
     }
 
-    [DllImport("wininet.dll", SetLastError = true)]
+    // 注意：必须用 Unicode 版本（InternetXxxOptionW），否则 pszValue 返回的是
+    // ANSI(GBK) 字节流，配合 PtrToStringUni 读取会把 ASCII 代理地址解成乱码。
+    [DllImport("wininet.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     private static extern bool InternetSetOption(IntPtr hInternet, int dwOption, IntPtr lpBuffer, int dwBufferLength);
 
-    [DllImport("wininet.dll", SetLastError = true)]
+    [DllImport("wininet.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     private static extern bool InternetQueryOption(IntPtr hInternet, int dwOption, IntPtr lpBuffer, ref int lpdwBufferLength);
 
     /// <summary>读取当前系统代理状态。</summary>
